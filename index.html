@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Global Canvas for Confetti and Particle Effects -->
+    <canvas id="effect-canvas"></canvas>
+
+    <!-- 1. LANDING SCREEN -->
+    <div id="landing-screen" class="landing-screen">
+        <div class="landing-content glass-card">
+            <h1 class="animate-pop">Happy Birthday 🎉</h1>
+            <!-- CUSTOMIZATION: Change Recipient Name Here -->
+            <h2 class="recipient-name"></h2>
+            <p class="landing-sub">A premium surprise is waiting just for you...</p>
+            <button id="open-surprise-btn" class="btn btn-primary btn-glow">
+                Open My Surprise <i class="fas fa-gift"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div id="main-content" class="main-content hidden">
+        
+        <!-- Floating Music Controller -->
+        <div class="audio-control-container">
+            <audio id="birthday-audio" loop src="music/birthday.mp3"></audio>
+            <button id="music-toggle-btn" class="music-btn" aria-label="Toggle Music">
+                <i class="fas fa-music"></i>
+            </button>
+        </div>
+
+        <!-- 2. HERO SECTION -->
+        <header id="hero" class="hero-section">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-text animate-left">
+                        <h1 class="hero-title">Happy Birthday, <br><span class="highlight"></span></h1>
+                        <!-- CUSTOMIZATION: Change Date Here -->
+                        <p class="current-date"><i class="far fa-calendar-alt"></i> july 1st</p>
+                        <p class="hero-tagline">Cheers to another beautiful orbit around the sun! May this year bring you endless magic, growth, success, and joy.</p>
+                        <a href="#wishes" class="btn btn-secondary">See Wishes <i class="fas fa-chevron-down"></i></a>
+                    </div>
+                    <div class="hero-visual animate-right">
+                        <div class="illustration-box">
+                            <div class="floating-balloon balloon-1">🎈</div>
+                            <div class="floating-balloon balloon-2">🎈</div>
+                            <div class="gift-box-wrapper">
+                                <i class="fas fa-gift hero-gift-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 3. PHOTO GALLERY SECTION -->
+        <section id="gallery" class="gallery-section">
+            <div class="container">
+                <h2 class="section-title">Special Moments</h2>
+                <p class="section-subtitle">A beautiful collection of memories</p>
+                
+                <div class="gallery-grid">
+                    <div class="gallery-item" data-src="images/photo1.jpg">
+                        <img src="images/photo1.jpg" alt="Photo 1" onerror="this.src='https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600'">
+                        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                    <div class="gallery-item" data-src="images/photo2.jpg">
+                        <img src="images/photo2.jpg" alt="Photo 2" onerror="this.src='https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600'">
+                        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                    <div class="gallery-item" data-src="images/photo3.jpg">
+                        <img src="images/photo3.jpg" alt="Photo 3" onerror="this.src='https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600'">
+                        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                    <div class="gallery-item" data-src="images/photo4.jpg">
+                        <img src="images/photo4.jpg" alt="Photo 4" onerror="this.src='https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=600'">
+                        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                    <div class="gallery-item" data-src="images/photo5.jpg">
+                        <img src="images/photo5.jpg" alt="Photo 5" onerror="this.src='https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600'">
+                        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox Component -->
+        <div id="lightbox" class="lightbox hidden">
+            <span class="lightbox-close">&times;</span>
+            <img class="lightbox-content" id="lightbox-img" alt="Enlarged view">
+        </div>
+
+        <!-- 4. BIRTHDAY WISHES SECTION -->
+        <section id="wishes" class="wishes-section">
+            <div class="container">
+                <h2 class="section-title">Best Wishes For You</h2>
+                <p class="section-subtitle">May this year be extraordinary in every way</p>
+                
+                <div class="wishes-grid">
+                    <div class="wish-card glass-card">
+                        <div class="wish-icon"><i class="fas fa-rocket"></i></div>
+                        <h3>Boundless Success</h3>
+                        <p>May every single goal, career milestone, and future project you pursue turn into reality this year.</p>
+                    </div>
+
+                    <div class="wish-card glass-card">
+                        <div class="wish-icon"><i class="fas fa-heartbeat"></i></div>
+                        <h3>Good Health</h3>
+                        <p>Wishing you profound peace of mind, physical vitality, and premium strength to glide through life smoothly.</p>
+                    </div>
+
+                    <div class="wish-card glass-card">
+                        <div class="wish-icon"><i class="fas fa-smile-beam"></i></div>
+                        <h3>Pure Happiness</h3>
+                        <p>May your days be filled with genuine smiles, amazing opportunities, and peaceful content moments.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. POSITIVE QUALITIES SECTION -->
+        <section id="special-reasons" class="reasons-section">
+            <div class="container">
+                <h2 class="section-title">Awesome Qualities</h2>
+                <p class="section-subtitle">A few words that define your amazing personality</p>
+                
+                <div class="reasons-flex">
+                    <div class="reason-tag"><i class="fas fa-star text-gold"></i> Kind</div>
+                    <div class="reason-tag"><i class="fas fa-bolt text-gold"></i> Funny</div>
+                    <div class="reason-tag"><i class="fas fa-brain text-gold"></i> Smart</div>
+                    <div class="reason-tag"><i class="fas fa-shield-alt text-gold"></i> Supportive</div>
+                    <div class="reason-tag"><i class="fas fa-compass text-gold"></i> Caring</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FINAL INTERACTIVE CAKE SURPRISE -->
+        <section id="final-surprise" class="final-surprise-section">
+            <div class="container max-w-sm text-center">
+                <h2 class="section-title">Make a Wish!</h2>
+                <p class="section-subtitle">Click the glowing cake to blow out the candle</p>
+                
+                <div class="cake-container">
+                    <div id="birthday-cake" class="birthday-cake">
+                        <div class="cake-glow"></div>
+                        <div class="candle">
+                            <div id="flame" class="flame"></div>
+                        </div>
+                        <div class="cake-layer layer-top"></div>
+                        <div class="cake-layer layer-bottom"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Pop-up Modal Box -->
+        <div id="custom-alert" class="modal hidden">
+            <div class="modal-content glass-card animate-pop">
+                <div class="modal-icon">🎉</div>
+                <p id="modal-message"></p>
+                <button id="modal-close-btn" class="btn btn-primary">Thank You! ❤️</button>
+            </div>
+        </div>
+
+        <!-- 7. FOOTER -->
+        <footer class="main-footer">
+            <div class="container text-center">
+                <p>Made by me.</p>
+                <p class="copyright">&copy; 2026 All Rights Reserved.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
