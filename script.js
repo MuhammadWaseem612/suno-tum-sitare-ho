@@ -1,243 +1,186 @@
 /**
- * Premium Birthday Application Engine
+ * BIRTHDAY SURPRISE ENGINE
+ * Built specifically for: Fatima tu Zahra
+ * Celebration Date: 6th July
  */
 
-document.addEventListener("DOMContentLoaded", () => {
-    
-    // UI Core Elements Registry
-    const landingScreen = document.getElementById("landing-screen");
-    const openSurpriseBtn = document.getElementById("open-surprise-btn");
-    const mainContent = document.getElementById("main-content");
-    const audio = document.getElementById("birthday-audio");
-    const musicBtn = document.getElementById("music-toggle-btn");
-    const cake = document.getElementById("birthday-cake");
-    const flame = document.getElementById("flame");
-    
-    // Lightbox Selectors
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightbox-img");
-    const lightboxClose = document.querySelector(".lightbox-close");
-    const galleryItems = document.querySelectorAll(".gallery-item");
-
-    // Custom Modal Elements
-    const customAlert = document.getElementById("custom-alert");
-    const modalMessage = document.getElementById("modal-message");
-    const modalCloseBtn = document.getElementById("modal-close-btn");
-
-    // Particle Animation Engine Setup
-    const canvas = document.getElementById("effect-canvas");
-    const ctx = canvas.getContext("2d");
-    let activeParticles = [];
-    let animationFrameId = null;
-    let canvasMode = "floating"; // 'floating' | 'celebration'
-
-    function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-
-    /* ==========================================================================
-       PARTICLE SYSTEMS PIPELINE
-       ========================================================================== */
-    class Particle {
-        constructor(isCelebration = false) {
-            this.isCelebration = isCelebration;
-            this.reset();
-            if (isCelebration) {
-                this.y = window.innerHeight + Math.random() * 50;
-                this.x = window.innerWidth * 0.1 + Math.random() * (window.innerWidth * 0.8);
-                this.vy = -(Math.random() * 12 + 8); 
-                this.vx = Math.random() * 6 - 3;
-            }
-        }
-
-        reset() {
-            this.x = Math.random() * window.innerWidth;
-            this.y = this.isCelebration ? window.innerHeight + 10 : Math.random() * window.innerHeight - window.innerHeight;
-            this.size = Math.random() * 8 + 4;
-            this.color = this.getRandomColor();
-            this.shape = Math.random() > 0.4 ? "circle" : "rect";
-            this.rotation = Math.random() * 360;
-            this.rotationSpeed = Math.random() * 2 - 1;
-            
-            this.vx = Math.random() * 1.5 - 0.75;
-            this.vy = Math.random() * 1.2 + 0.6;
-        }
-
-        getRandomColor() {
-            const colors = [
-                '#ec4899', '#8b5cf6', '#3b82f6', '#10b981', 
-                '#f59e0b', '#ef4444', '#f472b6', '#a78bfa'
-            ];
-            return colors[Math.floor(Math.random() * colors.length)];
-        }
-
-        update() {
-            this.x += this.vx;
-            this.y += this.vy;
-            this.rotation += this.rotationSpeed;
-
-            if (this.isCelebration) {
-                this.vy += 0.15; 
-            }
-
-            if (this.y > window.innerHeight + 20 || this.x < -20 || this.x > window.innerWidth + 20) {
-                if (this.isCelebration) {
-                    return false; 
-                } else {
-                    this.reset();
-                }
-            }
-            return true;
-        }
-
-        draw() {
-            ctx.save();
-            ctx.translate(this.x, this.y);
-            ctx.rotate((this.rotation * Math.PI) / 180);
-            ctx.fillStyle = this.color;
-            ctx.shadowBlur = this.isCelebration ? 5 : 0;
-            ctx.shadowColor = this.color;
-
-            if (this.shape === "circle") {
-                ctx.beginPath();
-                ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
-                ctx.fill();
-            } else {
-                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
-            }
-            ctx.restore();
-        }
-    }
-
-    function animateParticles() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        
-        for (let i = activeParticles.length - 1; i >= 0; i--) {
-            const particle = activeParticles[i];
-            const isAlive = particle.update();
-            
-            if (!isAlive) {
-                activeParticles.splice(i, 1);
-            } else {
-                particle.draw();
-            }
-        }
-
-        if (canvasMode === "floating" && activeParticles.length < 45) {
-            activeParticles.push(new Particle(false));
-        }
-
-        animationFrameId = requestAnimationFrame(animateParticles);
-    }
-
-    canvasMode = "floating";
-    for(let i = 0; i < 45; i++) {
-        activeParticles.push(new Particle(false));
-    }
-    animateParticles();
-
-    function triggerCelebrationBlast() {
-        canvasMode = "celebration";
-        for (let i = 0; i < 120; i++) {
-            activeParticles.push(new Particle(true));
-        }
-    }
-
-    /* ==========================================================================
-       UX MUTATION INTERACTION LOGIC
-       ========================================================================== */
-
-    openSurpriseBtn.addEventListener("click", () => {
-        audio.play().then(() => {
-            musicBtn.classList.add("playing");
-        }).catch(err => {
-            console.log("Audio autoplay waiting for user loop.", err);
-        });
-
-        landingScreen.style.opacity = "0";
-        landingScreen.style.transform = "scale(1.05)";
-        
-        setTimeout(() => {
-            landingScreen.style.display = "none";
-            mainContent.classList.remove("hidden");
-            setTimeout(() => {
-                mainContent.classList.add("reveal");
-            }, 50);
-        }, 1000);
-
-        triggerCelebrationBlast();
-    });
-
-    musicBtn.addEventListener("click", () => {
-        if (audio.paused) {
-            audio.play();
-            musicBtn.classList.add("playing");
-        } else {
-            audio.pause();
-            musicBtn.classList.remove("playing");
-        }
-    });
-
-    function showCustomAlert(text) {
-        modalMessage.innerText = text;
-        customAlert.classList.remove("hidden");
-    }
-
-    modalCloseBtn.addEventListener("click", () => {
-        customAlert.classList.add("hidden");
-    });
-
-    customAlert.addEventListener("click", (e) => {
-        if(e.target === customAlert) customAlert.classList.add("hidden");
-    });
-
-    // Cake Mechanics
-    cake.addEventListener("click", () => {
-        flame.style.display = "none";
-        
-        triggerCelebrationBlast();
-        setTimeout(triggerCelebrationBlast, 300);
-        setTimeout(triggerCelebrationBlast, 600);
-
-        setTimeout(() => {
-            showCustomAlert("Happy Birthday! Wishing you endless happiness, success, and beautiful memories. ❤️");
-        }, 850);
-    });
-
-    // Lightbox Gallery Core Logic
-    galleryItems.forEach(item => {
-        item.addEventListener("click", () => {
-            const imageElement = item.querySelector("img");
-            if(imageElement) {
-                 lightboxImg.src = imageElement.currentSrc || imageElement.src;
-            }
-            lightbox.classList.remove("hidden");
-            setTimeout(() => {
-                lightbox.classList.add("show");
-            }, 10);
-        });
-    });
-
-    function closeLightbox() {
-        lightbox.classList.remove("show");
-        setTimeout(() => {
-            lightbox.classList.add("hidden");
-            lightboxImg.src = ""; 
-        }, 400);
-    }
-
-    lightboxClose.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
-    });
-
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-            closeLightbox();
-            customAlert.classList.add("hidden");
-        }
-    });
+document.addEventListener('DOMContentLoaded', () => {
+    initApp();
 });
+
+function initApp() {
+    setupFloatingEffects();
+    setupEventHandlers();
+}
+
+/* ==========================================================================
+   FLOATING ELEMENTS CONTROLLER (Hearts, Balloons, Sparkles Physics)
+   ========================================================================== */
+function setupFloatingEffects() {
+    const container = document.getElementById('floating-elements');
+    const items = ['🎈', '❤️', '✨', '🌸', '⭐', '💖'];
+    const maxItems = 35; // Balances gorgeous visual depth with CPU performance
+
+    for (let i = 0; i < maxItems; i++) {
+        createFloatingElement(container, items);
+    }
+}
+
+function createFloatingElement(container, items) {
+    const element = document.createElement('div');
+    element.className = 'floating-element';
+    element.innerText = items[Math.floor(Math.random() * items.length)];
+    
+    // Randomize initial physical vectors
+    element.style.left = `${Math.random() * 100}vw`;
+    element.style.delay = `${Math.random() * 8}s`;
+    element.style.animationDelay = `${Math.random() * 8}s`;
+    
+    // Vary the floating speed for cinematic parallax effect
+    const duration = 6 + Math.random() * 6;
+    element.style.animationDuration = `${duration}s`;
+    
+    // Random sizes
+    element.style.fontSize = `${12 + Math.random() * 24}px`;
+
+    container.appendChild(element);
+
+    // Dynamic continuous recycling loop
+    element.addEventListener('animationiteration', () => {
+        element.style.left = `${Math.random() * 100}vw`;
+    });
+}
+
+/* ==========================================================================
+   INTERACTION AND SOUND CORE LOGIC
+   ========================================================================== */
+function setupEventHandlers() {
+    const openBtn = document.getElementById('open-surprise-btn');
+    const landingScreen = document.getElementById('landing-screen');
+    const mainContent = document.getElementById('main-content');
+    const music = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    const cake = document.getElementById('birthday-cake');
+
+    // 1. Unveil Surprise Transition
+    openBtn.addEventListener('click', () => {
+        landingScreen.classList.add('fade-out');
+        mainContent.classList.remove('hidden');
+        
+        // Attempt immediate music playback (Browsers require user interaction rule handled here)
+        playMusic(music, musicToggle);
+        
+        // Throw initial celebratory welcome confetti explosion
+        triggerConfettiCascade();
+    });
+
+    // 2. Continuous Audio Management Engine
+    musicToggle.addEventListener('click', () => {
+        if (music.paused) {
+            playMusic(music, musicToggle);
+        } else {
+            pauseMusic(music, musicToggle);
+        }
+    });
+
+    // 3. Cake Interaction Engine
+    cake.addEventListener('click', () => {
+        // Extinguish Flame graphic
+        const flame = cake.querySelector('.flame');
+        if (flame) flame.style.display = 'none';
+
+        // Trigger premium celebration environment script
+        triggerConfettiCascade();
+        openPopup();
+    });
+}
+
+function playMusic(audioElement, toggleButton) {
+    audioElement.play().then(() => {
+        toggleButton.classList.add('playing');
+    }).catch(err => console.log("Audio play delayed due to device configurations. User can tap token manually."));
+}
+
+function pauseMusic(audioElement, toggleButton) {
+    audioElement.pause();
+    toggleButton.classList.remove('playing');
+}
+
+/* ==========================================================================
+   DYNAMIC PROGRAMMATICAL CONFETTI SYSTEM (No Third-Party Scripts Required)
+   ========================================================================== */
+function triggerConfettiCascade() {
+    const colors = ['#ec4899', '#f472b6', '#fbcfe8', '#d4af37', '#fff'];
+    
+    for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.style.position = 'fixed';
+        confetti.style.width = `${6 + Math.random() * 8}px`;
+        confetti.style.height = `${6 + Math.random() * 12}px`;
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.top = `-20px`;
+        confetti.style.left = `${Math.random() * 100}vw`;
+        confetti.style.borderRadius = '50%';
+        confetti.style.zIndex = '12000';
+        confetti.style.pointerEvents = 'none';
+        
+        // Apply sophisticated directional physics via custom animations
+        const fallingDuration = 2 + Math.random() * 3;
+        const driftTrajectory = (Math.random() - 0.5) * 200;
+        
+        confetti.style.transition = `transform ${fallingDuration}s linear, opacity ${fallingDuration}s ease-out`;
+        document.body.appendChild(confetti);
+
+        // Execute animation frame sequence forcing repaint
+        setTimeout(() => {
+            confetti.style.transform = `translate(${driftTrajectory}px, ${window.innerHeight + 50}px) rotate(${Math.random() * 360}deg)`;
+            confetti.style.opacity = '0';
+        }, 50);
+
+        // Clean memory instantly after graphic lifetime ends
+        setTimeout(() => {
+            confetti.remove();
+        }, fallingDuration * 1000);
+    }
+}
+
+/* ==========================================================================
+   LIGHTBOX SYSTEM (PHOTO GALLERY VIEWER)
+   ========================================================================== */
+function openLightbox(imageSrc) {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    
+    // Graceful Fallback check if local image isn't placed yet
+    const sampleImages = {
+        'images/photo1.jpg': 'https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=1000',
+        'images/photo2.jpg': 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=1000',
+        'images/photo3.jpg': 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1000',
+        'images/photo4.jpg': 'https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?q=80&w=1000'
+    };
+
+    lightboxImg.src = imageSrc;
+    lightboxImg.onerror = function() {
+        this.src = sampleImages[imageSrc] || 'https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=1000';
+    };
+
+    lightbox.classList.add('active');
+}
+
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+}
+
+/* ==========================================================================
+   FINAL SURPRISE POPUP MODAL SYSTEM
+   ========================================================================== */
+function openPopup() {
+    document.getElementById('surprise-popup').classList.add('active');
+}
+
+function closePopup() {
+    document.getElementById('surprise-popup').classList.remove('active');
+    // Bring back cake candle flame for reuse loop
+    const flame = document.querySelector('.flame');
+    if (flame) flame.style.display = 'block';
+}

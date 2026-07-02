@@ -3,185 +3,151 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday! 🎉</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts -->
+    <title>Happy Birthday, Fatima tu Zahra! ❤️</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome for Premium Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Global Canvas for Confetti and Particle Effects -->
-    <canvas id="effect-canvas"></canvas>
+    <audio id="bg-music" loop>
+        <source src="music/birthday.mp3" type="audio/mpeg">
+    </audio>
 
-    <!-- 1. LANDING SCREEN -->
-    <div id="landing-screen" class="landing-screen">
-        <div class="landing-content glass-card">
-            <h1 class="animate-pop">Happy Birthday 🎉</h1>
-            <!-- CUSTOMIZATION: Change Recipient Name Here -->
-            <h2 class="recipient-name"></h2>
-            <p class="landing-sub">A premium surprise is waiting just for you...</p>
-            <button id="open-surprise-btn" class="btn btn-primary btn-glow">
-                Open My Surprise <i class="fas fa-gift"></i>
-            </button>
+    <div class="floating-container" id="floating-elements"></div>
+
+    <div class="landing-screen" id="landing-screen">
+        <div class="landing-card">
+            <h1 class="glow-text">Happy Birthday ❤️</h1>
+            <h2 class="recipient-name-main">Fatima tu Zahra</h2>
+            <p class="celebration-date">6th July</p>
+            <button class="cta-btn" id="open-surprise-btn">Open My Surprise ✨</button>
         </div>
     </div>
 
-    <!-- MAIN CONTENT WRAPPER -->
-    <div id="main-content" class="main-content hidden">
+    <div class="main-content hidden" id="main-content">
         
-        <!-- Floating Music Controller -->
-        <div class="audio-control-container">
-            <audio id="birthday-audio" loop src="music/birthday.mp3"></audio>
-            <button id="music-toggle-btn" class="music-btn" aria-label="Toggle Music">
-                <i class="fas fa-music"></i>
-            </button>
-        </div>
+        <button class="music-toggle-btn" id="music-toggle" aria-label="Toggle Music">
+            <span class="music-icon">🎵</span>
+        </button>
 
-        <!-- 2. HERO SECTION -->
-        <header id="hero" class="hero-section">
-            <div class="container">
-                <div class="hero-grid">
-                    <div class="hero-text animate-left">
-                        <h1 class="hero-title">Happy Birthday, <br><span class="highlight"></span></h1>
-                        <!-- CUSTOMIZATION: Change Date Here -->
-                        <p class="current-date"><i class="far fa-calendar-alt"></i> july 1st</p>
-                        <p class="hero-tagline">Cheers to another beautiful orbit around the sun! May this year bring you endless magic, growth, success, and joy.</p>
-                        <a href="#wishes" class="btn btn-secondary">See Wishes <i class="fas fa-chevron-down"></i></a>
-                    </div>
-                    <div class="hero-visual animate-right">
-                        <div class="illustration-box">
-                            <div class="floating-balloon balloon-1">🎈</div>
-                            <div class="floating-balloon balloon-2">🎈</div>
-                            <div class="gift-box-wrapper">
-                                <i class="fas fa-gift hero-gift-icon"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <header class="hero-section">
+            <div class="hero-badge">Specially Crafted For You</div>
+            <h1 class="hero-title">Happy Birthday</h1>
+            <h2 class="hero-name">Fatima tu Zahra</h2>
+            <p class="hero-date">✨ 6th July ✨</p>
+            <div class="hero-illustration">❤️</div>
         </header>
 
-        <!-- 3. PHOTO GALLERY SECTION -->
-        <section id="gallery" class="gallery-section">
-            <div class="container">
-                <h2 class="section-title">Special Moments</h2>
-                <p class="section-subtitle">A beautiful collection of memories</p>
-                
-                <div class="gallery-grid">
-                    <div class="gallery-item" data-src="images/photo1.jpg">
-                        <img src="images/photo1.jpg" alt="Photo 1" onerror="this.src='https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600'">
-                        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
-                    </div>
-                    <div class="gallery-item" data-src="images/photo2.jpg">
-                        <img src="images/photo2.jpg" alt="Photo 2" onerror="this.src='https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600'">
-                        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
-                    </div>
-                    <div class="gallery-item" data-src="images/photo3.jpg">
-                        <img src="images/photo3.jpg" alt="Photo 3" onerror="this.src='https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600'">
-                        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
-                    </div>
-                    <div class="gallery-item" data-src="images/photo4.jpg">
-                        <img src="images/photo4.jpg" alt="Photo 4" onerror="this.src='https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=600'">
-                        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
-                    </div>
-                    <div class="gallery-item" data-src="images/photo5.jpg">
-                        <img src="images/photo5.jpg" alt="Photo 5" onerror="this.src='https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600'">
-                        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
-                    </div>
+        <section class="section message-section">
+            <div class="glass-card message-card">
+                <h3 class="section-title">To Someone Incredibly Special</h3>
+                <p class="letter-text">
+                    On this beautiful day, 6th of July, I want to celebrate the wonderful presence you are in this world. Fatima tu Zahra, you bring an irreplaceable grace, light, and warmth into the lives of everyone around you. 
+                </p>
+                <p class="letter-text">
+                    May this year open doors to endless happiness, serene peace, absolute success, and love that knows no bounds. You deserve the absolute finest that life has to offer.
+                </p>
+                <div class="signature">With All My Heart ❤️</div>
+            </div>
+        </section>
+
+        <section class="section qualities-section">
+            <h3 class="section-title">Why You Are Unique</h3>
+            <div class="qualities-grid">
+                <div class="glass-card quality-card">
+                    <span class="quality-icon">✨</span>
+                    <h4>Graceful</h4>
+                    <p>You carry yourself and handle everything with absolute elegance and poise.</p>
+                </div>
+                <div class="glass-card quality-card">
+                    <span class="quality-icon">🌸</span>
+                    <h4>Kind-Hearted</h4>
+                    <p>Your empathy and soft spirit bring comfort to everyone around you.</p>
+                </div>
+                <div class="glass-card quality-card">
+                    <span class="quality-icon">💡</span>
+                    <h4>Brilliant</h4>
+                    <p>Your intelligence and wise perspective shine through beautifully.</p>
+                </div>
+                <div class="glass-card quality-card">
+                    <span class="quality-icon">🤝</span>
+                    <h4>Supportive</h4>
+                    <p>A true pillar of strength who is always there whenever it matters most.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Lightbox Component -->
-        <div id="lightbox" class="lightbox hidden">
-            <span class="lightbox-close">&times;</span>
-            <img class="lightbox-content" id="lightbox-img" alt="Enlarged view">
-        </div>
-
-        <!-- 4. BIRTHDAY WISHES SECTION -->
-        <section id="wishes" class="wishes-section">
-            <div class="container">
-                <h2 class="section-title">Best Wishes For You</h2>
-                <p class="section-subtitle">May this year be extraordinary in every way</p>
-                
-                <div class="wishes-grid">
-                    <div class="wish-card glass-card">
-                        <div class="wish-icon"><i class="fas fa-rocket"></i></div>
-                        <h3>Boundless Success</h3>
-                        <p>May every single goal, career milestone, and future project you pursue turn into reality this year.</p>
-                    </div>
-
-                    <div class="wish-card glass-card">
-                        <div class="wish-icon"><i class="fas fa-heartbeat"></i></div>
-                        <h3>Good Health</h3>
-                        <p>Wishing you profound peace of mind, physical vitality, and premium strength to glide through life smoothly.</p>
-                    </div>
-
-                    <div class="wish-card glass-card">
-                        <div class="wish-icon"><i class="fas fa-smile-beam"></i></div>
-                        <h3>Pure Happiness</h3>
-                        <p>May your days be filled with genuine smiles, amazing opportunities, and peaceful content moments.</p>
-                    </div>
+        <section class="section gallery-section">
+            <h3 class="section-title">Captured Moments</h3>
+            <p class="section-subtitle">Beautiful memories of a beautiful soul</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox('images/photo1.jpg')">
+                    <img src="images/photo1.jpg" alt="Fatima tu Zahra Moment 1" onerror="this.src='https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=1000'">
+                    <div class="gallery-overlay"><span>View Image ✨</span></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox('images/photo2.jpg')">
+                    <img src="images/photo2.jpg" alt="Fatima tu Zahra Moment 2" onerror="this.src='https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=1000'">
+                    <div class="gallery-overlay"><span>View Image ✨</span></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox('images/photo3.jpg')">
+                    <img src="images/photo3.jpg" alt="Fatima tu Zahra Moment 3" onerror="this.src='https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1000'">
+                    <div class="gallery-overlay"><span>View Image ✨</span></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox('images/photo4.jpg')">
+                    <img src="images/photo4.jpg" alt="Fatima tu Zahra Moment 4" onerror="this.src='https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?q=80&w=1000'">
+                    <div class="gallery-overlay"><span>View Image ✨</span></div>
                 </div>
             </div>
         </section>
 
-        <!-- 5. POSITIVE QUALITIES SECTION -->
-        <section id="special-reasons" class="reasons-section">
-            <div class="container">
-                <h2 class="section-title">Awesome Qualities</h2>
-                <p class="section-subtitle">A few words that define your amazing personality</p>
-                
-                <div class="reasons-flex">
-                    <div class="reason-tag"><i class="fas fa-star text-gold"></i> Kind</div>
-                    <div class="reason-tag"><i class="fas fa-bolt text-gold"></i> Funny</div>
-                    <div class="reason-tag"><i class="fas fa-brain text-gold"></i> Smart</div>
-                    <div class="reason-tag"><i class="fas fa-shield-alt text-gold"></i> Supportive</div>
-                    <div class="reason-tag"><i class="fas fa-compass text-gold"></i> Caring</div>
+        <section class="section wishes-section">
+            <h3 class="section-title">Heartfelt Wishes for You</h3>
+            <div class="wishes-container">
+                <div class="glass-card wish-card">
+                    <p class="wish-text">"Wishing you a day as exceptionally bright, breathtakingly beautiful, and deeply kind as your soul is. Happy Birthday!"</p>
+                </div>
+                <div class="glass-card wish-card">
+                    <p class="wish-text">"May the blessings of this milestone day bring you everlasting peace, pristine success, and laughter that never ends."</p>
+                </div>
+                <div class="glass-card wish-card">
+                    <p class="wish-text">"May your path ahead be illuminated with joy, and may every deep prayer of your heart find fulfillment this year."</p>
                 </div>
             </div>
         </section>
 
-        <!-- 6. FINAL INTERACTIVE CAKE SURPRISE -->
-        <section id="final-surprise" class="final-surprise-section">
-            <div class="container max-w-sm text-center">
-                <h2 class="section-title">Make a Wish!</h2>
-                <p class="section-subtitle">Click the glowing cake to blow out the candle</p>
-                
-                <div class="cake-container">
-                    <div id="birthday-cake" class="birthday-cake">
-                        <div class="cake-glow"></div>
-                        <div class="candle">
-                            <div id="flame" class="flame"></div>
-                        </div>
-                        <div class="cake-layer layer-top"></div>
-                        <div class="cake-layer layer-bottom"></div>
+        <section class="section cake-section">
+            <div class="glass-card cake-container">
+                <h3 class="cake-title">Make a Wish & Click the Cake!</h3>
+                <div class="cake" id="birthday-cake">
+                    <div class="candle">
+                        <div class="flame"></div>
                     </div>
+                    <div class="top-layer"></div>
+                    <div class="middle-layer"></div>
+                    <div class="bottom-layer"></div>
                 </div>
             </div>
         </section>
 
-        <!-- Custom Pop-up Modal Box -->
-        <div id="custom-alert" class="modal hidden">
-            <div class="modal-content glass-card animate-pop">
-                <div class="modal-icon">🎉</div>
-                <p id="modal-message"></p>
-                <button id="modal-close-btn" class="btn btn-primary">Thank You! ❤️</button>
-            </div>
-        </div>
-
-        <!-- 7. FOOTER -->
-        <footer class="main-footer">
-            <div class="container text-center">
-                <p>Made by me.</p>
-                <p class="copyright">&copy; 2026 All Rights Reserved.</p>
-            </div>
+        <footer class="footer">
+            <p>Made with ❤️ especially for <span>Fatima tu Zahra</span></p>
         </footer>
+    </div>
 
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Enlarged View">
+    </div>
+
+    <div class="popup-modal" id="surprise-popup">
+        <div class="popup-content">
+            <h2>Happy Birthday! 🎉</h2>
+            <p>Wishing you endless happiness, success, love, and beautiful memories. May this day bring you everything your heart desires! ❤️</p>
+            <button class="cta-btn" onclick="closePopup()">Thank You ✨</button>
+        </div>
     </div>
 
     <script src="script.js"></script>
